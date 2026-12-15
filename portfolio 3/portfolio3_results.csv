@@ -1,0 +1,30 @@
+section,item,value
+EHR,structured only,0.583
+EHR,structured + NLP (baseline notes),0.638
+EHR,structured + NLP + gait_aid LEAK,0.789
+fusion (complete cases),clinical-only,"AUC 0.655 [0.60-0.71], Brier 0.205"
+fusion (complete cases),imaging-only,"AUC 0.674 [0.62-0.73], Brier 0.201"
+fusion (complete cases),genomics-only,"AUC 0.64 [0.58-0.69], Brier 0.207"
+fusion (complete cases),late,"AUC 0.718 [0.67-0.77], Brier 0.194"
+fusion (complete cases),early,"AUC 0.715 [0.66-0.77], Brier 0.191"
+missing modality,late (drop missing vote),"complete 0.723, no DaT 0.668, all 0.692"
+missing modality,early (impute + indicator),"complete 0.727, no DaT 0.663, all 0.696"
+missing modality,clinical-only,"complete 0.663, no DaT 0.615, all 0.638"
+subgroup,female,"AUC 0.69 [0.63-0.75], n=279, events=96, obs 0.344 vs pred 0.345 "
+subgroup,male,"AUC 0.698 [0.65-0.75], n=442, events=156, obs 0.353 vs pred 0.358 "
+subgroup,age <65,"AUC 0.668 [0.62-0.72], n=427, events=137, obs 0.321 vs pred 0.33 "
+subgroup,age ≥65,"AUC 0.721 [0.65-0.78], n=294, events=115, obs 0.391 vs pred 0.387 "
+subgroup,GBA carrier,"AUC 0.739 [0.59-0.86], n=59, events=36, obs 0.61 vs pred 0.61 "
+subgroup,GBA non-carrier,"AUC 0.689 [0.64-0.73], n=565, events=171, obs 0.303 vs pred 0.306 "
+subgroup,genomics missing,"AUC 0.476 [0.35-0.60], n=97, events=45, obs 0.464 vs pred 0.468 "
+subgroup,DaT-SPECT available,"AUC 0.713 [0.67-0.76], n=477, events=166, obs 0.348 vs pred 0.352 "
+subgroup,DaT-SPECT missing,"AUC 0.663 [0.59-0.73], n=244, events=86, obs 0.352 vs pred 0.356 "
+modality importance,imaging,0.046
+modality importance,clinical,0.051
+modality importance,genomics,0.064
+stratification,log-rank,"chi2 71.21, p 3.44e-16"
+stratification,Cox HR per SD,"1.68 [1.51, 1.86]"
+stratification,C-index,0.656
+trial,all-comers,"event rate 0.429, enrolled 1042, screened 1042"
+trial,high + intermediate,"event rate 0.52, enrolled 859, screened 1288"
+trial,high tertile only,"event rate 0.602, enrolled 742, screened 2220"
