@@ -1,0 +1,21 @@
+# Data — downloaded by the notebooks, never committed
+data/
+*.h5ad
+*.tar
+*.tar.gz
+*.mtx
+*.mtx.gz
+
+# Checkpoints
+checkpoints/
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
