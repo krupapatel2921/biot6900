@@ -120,6 +120,33 @@ Colab; the first notebook takes about 15 minutes, mostly download time.
 - **Maturation-stage confound:** Differences in progenitor sub-state or maturation progression across donors or conditions can confound gene-level comparisons if cell-state composition is not accounted for alongside per-cell expression.
 - **Spatial context handled via literature:** Bone marrow spatial transcriptomics for SCD is limited, so spatial niche context is addressed through literature discussion rather than spatial data (approved by the instructor).
 
+## Validation
+
+- **Maturation axis validated against real sampling time.** Diffusion pseudotime
+  mis-ordered the reference (Spearman rho 0.44, non-monotonic), so the axis was
+  derived from the culture-day labels instead: rho 0.89, monotonic across all six
+  timepoints.
+- **Annotation independent of the tested genes.** Lineage marker panels share no
+  genes with the HbF regulator score, so cell identity and the tested effect are
+  not circular.
+- **Batch correction effects shown, not assumed.** Composition per donor is
+  reported before and after Harmony; the pre-correction artifacts (SCD5 at 99.7%
+  lymphoid, a control-driven "erythroid" cluster) are documented rather than
+  silently removed.
+- **Maturation confound tested directly.** The HbF effect is +0.163 unmatched and
+  +0.162 to +0.192 within matched maturation quartiles, so differentiation stage
+  does not account for it.
+- **Result reproduced by an independent route.** A composition-versus-state
+  decomposition of the pseudobulk difference reaches the same conclusion, with
+  HBB as an internal control against ambient RNA contamination (residual +0.06).
+- **Unplanned specificity control.** Thalassemia donors shift as far as sickle
+  cell donors and are indistinguishable from them (p = 0.571, 1.000), which
+  narrows the claim.
+
+### Not yet validated
+Replication in an independent sickle cell cohort; adult donors; any experimental
+validation.
+
 ## Course integration
 
 - **Module 1 (Database querying):** Programmatic and structured retrieval of public datasets and annotations from GEO (`GSE133181`, `GSE183267`, `GSE102881`) and mapping sample metadata and donor cohorts.
