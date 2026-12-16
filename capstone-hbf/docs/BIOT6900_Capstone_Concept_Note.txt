@@ -1,0 +1,212 @@
+BIOT 6900 — CAPSTONE CONCEPT NOTE
+Krupa Patel
+
+Syllabus option: Option 3 — Single-Cell Atlas for Disease Understanding
+Disease: Sickle cell disease (change from Parkinson's disease, used in Modules 2-7)
+
+------------------------------------------------------------
+1. WORKING TITLE
+------------------------------------------------------------
+
+Where is the fetal hemoglobin switch decided? A single-cell map of the
+BCL11A regulatory axis across erythroid differentiation in sickle cell
+disease.
+
+------------------------------------------------------------
+2. MOTIVATION
+------------------------------------------------------------
+
+Sickle cell disease is caused by a single known mutation in HBB, so the
+usual target-discovery question — which gene to go after — is already
+answered. The open therapeutic question is different, and it is about
+cells rather than genes.
+
+The dominant strategy in sickle cell disease today is reactivation of
+fetal hemoglobin (HbF). Fetal hemoglobin does not sickle, and patients
+who naturally retain higher HbF have milder disease. BCL11A is the
+central repressor of the fetal globin genes and is the target of
+approved and investigational gene-editing and gene-therapy approaches.
+
+These therapies edit CD34+ haematopoietic stem and progenitor cells
+(HSPCs), but the globin switch they are trying to influence plays out
+later, in maturing erythroblasts. That gap raises a question that
+single-cell data is well suited to answer:
+
+    Is the HbF regulatory state of a sickle cell progenitor already
+    established at the CD34+ stage, before erythroid commitment, or
+    does it emerge only during erythroid maturation?
+
+If the state is already set early, an editing therapy must reach the
+right progenitor compartment to be durable. If it emerges late,
+interventions acting during erythroid maturation become more plausible.
+Either answer is informative, which is what makes it a real question
+rather than a confirmation exercise.
+
+------------------------------------------------------------
+3. WHY THIS IS A DISTINCT CONTRIBUTION
+------------------------------------------------------------
+
+This is not a claim of novel discovery. It is a question the available
+sources do not already answer, applied to public data, with an outcome
+that cannot be predicted in advance.
+
+The main disease dataset (GSE133181) has been reanalysed by others for
+iron-metabolism biomarkers in beta-thalassemia and for the role of ILF3
+in erythroid differentiation. To my knowledge it has not been analysed
+for the HbF regulatory axis specifically in the sickle cell donors, nor
+projected onto an external erythroid differentiation trajectory. I will
+verify this with a literature search before finalising the claim, and
+will state the claim as "to my knowledge" in the report.
+
+------------------------------------------------------------
+4. DATA SOURCES
+------------------------------------------------------------
+
+All accessions to be confirmed against GEO before analysis begins.
+
+(a) Disease single-cell dataset — GSE133181
+    Bone marrow CD34+ cells from sickle cell, thalassemia and healthy
+    paediatric donors; 10X Genomics; approximately 52,000 cells across
+    13 samples. Source: Hua et al., Blood 2019.
+
+(b) Reference differentiation dataset
+    A healthy ex vivo erythroid differentiation time course from CD34+
+    HSPCs with single-cell RNA-seq and known culture-day labels
+    (Georgolopoulos et al., Nature Communications 2021). Provides the
+    progenitor-to-erythroblast axis that the CD34+ dataset alone cannot
+    supply.
+
+(c) Bulk comparison dataset — GSE102881
+    Bulk RNA-seq of purified CD34+ HSPCs from healthy donors and sickle
+    cell disease patients. Supports the bulk-versus-single-cell
+    integration component.
+
+(d) Genomics layer
+    NHGRI-EBI GWAS Catalog associations for HbF level and sickle cell
+    disease severity, including the BCL11A and HBS1L-MYB loci.
+
+------------------------------------------------------------
+5. ANALYSIS PLAN
+------------------------------------------------------------
+
+Step 1 — Reference trajectory
+    Build an erythroid differentiation trajectory from the healthy time
+    course. Anchor pseudotime against known culture days so that the
+    ordering is validated rather than assumed.
+
+Step 2 — Annotation
+    Quality control, integration across donors, and marker-based
+    annotation of HSPC, megakaryocyte-erythroid progenitor, erythroid,
+    lymphoid and myeloid-progenitor compartments in GSE133181.
+
+Step 3 — Projection
+    Map the sickle cell and control progenitors onto the reference
+    trajectory and determine where along the differentiation axis each
+    cell falls.
+
+Step 4 — HbF axis scoring
+    Score each cell on an HbF regulatory signature (BCL11A, ZBTB7A,
+    KLF1, MYB, LIN28B, HBG1/HBG2, HBB). Compare sickle cell and control
+    cells within matched pseudotime bins, so that a genuine per-cell
+    difference is distinguished from a shift in cell composition.
+
+Step 5 — Bulk integration
+    Compare against the bulk CD34+ data to estimate how much of the
+    reported bulk sickle-cell-versus-control signal reflects a change in
+    progenitor composition rather than a change within cells.
+
+Step 6 — Prioritisation
+    Rank HbF-axis regulators by how early in pseudotime they become
+    informative, on the reasoning that an earlier-acting regulator is a
+    more attractive target for a stem-cell-directed therapy.
+
+------------------------------------------------------------
+6. DELIVERABLES
+------------------------------------------------------------
+
+- Documented GitHub repository with README, requirements file, and
+  notebooks reproducing every figure.
+- Written report (8-10 pages) covering biological interpretation,
+  validation and limitations.
+- 15-minute presentation.
+- A cell-type- and pseudotime-resolved map of the HbF regulatory axis in
+  sickle cell disease, with a prioritised list of regulators and a
+  statement of where in differentiation an intervention would need to
+  act.
+
+------------------------------------------------------------
+7. modules to prefer
+------------------------------------------------------------
+
+Module 1  — database querying for accession retrieval and verification.
+Module 2  — multi-omics integration logic; bulk-versus-single-cell
+            reasoning about composition confounding.
+Module 7  — knowledge-graph representation of the HbF regulatory axis
+            (optional extension if time allows).
+Module 8  — single-cell and spatial transcriptomics methods; scanpy
+            workflow, clustering, annotation, trajectory inference.
+Module 11 — multimodal integration concepts applied to combining
+            single-cell, bulk and genomic layers.
+
+------------------------------------------------------------
+8. LIMITATIONS ACKNOWLEDGED UP FRONT
+------------------------------------------------------------
+
+- Spatial component. Bone marrow spatial transcriptomics for sickle cell
+  disease is scarce. I plan to address spatial context through the
+  literature in the discussion rather than through my own analysis, and
+  I would like confirmation that this is acceptable.
+
+- Donor age. The disease dataset is from paediatric donors. HbF levels
+  are strongly age-dependent, which limits generalisation to adults.
+
+- Cell numbers. Erythroid-lineage cells are a minority of CD34+ sorted
+  cells, so the erythroid branch may be thinly sampled. I will check
+  this in week one and, if necessary, shift emphasis to the full
+  progenitor hierarchy.
+
+- Strength of claims. Cross-sectional single-cell data and trajectory
+  inference support statements of the form "consistent with", not
+  demonstrations of mechanism or causality.
+
+- Loss of continuity. Changing disease from Parkinson's means the target
+  list, druggability scores and structural work from Modules 2-4 are not
+  carried forward. I would welcome your view on whether this trade is
+  acceptable.
+
+
+------------------------------------------------------------
+9. TIMELINE AND RISK MANAGEMENT
+------------------------------------------------------------
+
+By Nov 21    Confirm accessions and cell counts; data loading tested.
+Nov 22-27    Reference trajectory built and validated against culture
+             days.
+Nov 28-Dec 5 Projection of disease dataset; HbF scoring; pseudotime-
+             matched comparison.
+Dec 6-9      Bulk integration; figure drafting.
+Dec 10       Progress update: draft results and preliminary findings.
+Dec 11-17    Report, repository documentation, presentation.
+Dec 17       Final presentation.
+
+Fallback checkpoint: if the reference trajectory is not working by
+November 27, I will drop to a single-dataset design using GSE133181
+alone, analysing the HbF axis across the progenitor hierarchy without
+the external differentiation reference. This preserves the core question
+at reduced scope.
+
+
+------------------------------------------------------------
+10. QUESTIONS 
+------------------------------------------------------------
+
+1. Is the change of disease from Parkinson's to sickle cell disease
+   acceptable, given the loss of continuity with Modules 2-7?
+
+2. Is a literature-based treatment of the spatial context component
+   acceptable, given the scarcity of bone marrow spatial data for this
+   disease?
+
+3. Is the two-dataset design appropriately scoped for the time
+   available, or would you prefer I commit to the single-dataset
+   fallback from the start?
